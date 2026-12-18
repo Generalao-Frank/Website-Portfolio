@@ -6,7 +6,7 @@
  */
 get_header(); 
 
-$member_name = get_the_title();
+$member_name = 'Frank';
 $first_name  = explode(' ', $member_name)[0];
 ?>
 
