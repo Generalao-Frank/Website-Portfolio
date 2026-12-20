@@ -7,7 +7,7 @@
 
 get_header();
 
-$member_name = get_the_title();
+$member_name = 'JayMark';
 $first_letter = substr($member_name, 0, 1);
 ?>
 

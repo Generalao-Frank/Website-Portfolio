@@ -405,12 +405,11 @@ if ( !empty($content) ) {
           <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/jaybadminton.jpg'); ?>" alt="Badminton Action 1">
         </div>
         <div class="gallery-item reveal" data-tilt="6" style="transition-delay: 100ms;">
-          <!-- Palitan mo ng totoong image path kung meron ka pang iba -->
-          <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/jaybadminton.jpg'); ?>" alt="Badminton Action 2">
+          <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/gg.jpeg'); ?>" alt="Badminton Action 2">
         </div>
         <div class="gallery-item reveal" data-tilt="6" style="transition-delay: 200ms;">
           <!-- Palitan mo ng totoong image path kung meron ka pang iba -->
-          <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/jaybadminton.jpg'); ?>" alt="Badminton Action 3">
+          <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/tt.jpeg'); ?>" alt="Badminton Action 3">
         </div>
       </div>
     </div>

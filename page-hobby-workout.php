@@ -1,566 +1,932 @@
+
 <?php
 /**
  * Template Name: Hobby - Home Workout - jay
  * Template Post Type: page
- * Ultra 3D Aesthetic Edition v3 — Deep Enhanced (Kim's Style)
+ * Modern Fitness Edition — Dark Athletic Aesthetic
  */
-get_header(); 
+get_header();
 
-// Dynamic Quote mula sa WordPress Editor
+// Dynamic Quote from WordPress Editor
 $content = get_the_content();
 $first_para = '';
-if ( !empty($content) ) {
+
+if (!empty($content)) {
     $first_para = explode('</p>', $content)[0];
     $first_para = strip_tags($first_para, '<em><strong><i><b>') . '</p>';
 }
 ?>
 
 <style>
-/* ===== HOBBY: HOME WORKOUT (JAY) — Ultra 3D Edition v3 ===== */
-.hobby-page {
-  --ivory:#F7F4EC; --paper:#FBFAF5;
-  --ink:#14120E; --ink-3:#4A443A;
-  --gold:#A8874E; --gold-2:#C4A566; --gold-3:#D4BC8B;
-  --line:rgba(168,135,78,.16);
-  --muted:#7A7266;
-  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
-  --ease:cubic-bezier(.22,.8,.2,1); --ease-out:cubic-bezier(.16,1,.3,1);
-  
-  --shadow-1: 0 1px 0 rgba(255,255,255,.9) inset, 0 -1px 0 rgba(168,135,78,.06) inset, 0 2px 4px rgba(20,18,14,.04), 0 8px 24px -8px rgba(20,18,14,.12), 0 20px 40px -20px rgba(20,18,14,.18);
-  --shadow-2: 0 1px 0 rgba(255,255,255,.95) inset, 0 -1px 0 rgba(168,135,78,.1) inset, 0 4px 8px rgba(20,18,14,.06), 0 16px 40px -10px rgba(20,18,14,.18), 0 40px 80px -40px rgba(20,18,14,.24);
+/* =====================================================
+   HOME WORKOUT — MODERN FITNESS EDITION
+===================================================== */
 
-  background: var(--ivory); color: var(--ink); font-family: var(--sans);
-  -webkit-font-smoothing: antialiased; overflow-x: hidden; position: relative;
+.hobby-page {
+  --bg: #090D0C;
+  --bg-soft: #101715;
+  --card: #151E1B;
+  --card-light: #1C2924;
+  --text: #F3F7F3;
+  --muted: #A0ADA5;
+  --accent: #C5F946;
+  --accent-dark: #91C927;
+  --line: rgba(197,249,70,.16);
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --ease: cubic-bezier(.22,.8,.2,1);
+  --shadow: 0 20px 60px rgba(0,0,0,.35);
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
   min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Custom Scrollbar */
-.hobby-page ::-webkit-scrollbar { width: 8px; }
-.hobby-page ::-webkit-scrollbar-track { background: var(--ivory); }
-.hobby-page ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
-
-/* Ambient stage */
-.hobby-page::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background:
-    radial-gradient(600px 400px at 15% 5%, rgba(196,165,102,.10), transparent 70%),
-    radial-gradient(500px 400px at 85% 10%, rgba(212,188,139,.10), transparent 70%),
-    radial-gradient(700px 500px at 50% 100%, rgba(196,165,102,.06), transparent 70%);
+.hobby-page * {
+  box-sizing: border-box;
 }
 
 .hobby-page .container {
-  max-width: 1100px; margin: 0 auto; padding: 0 clamp(24px, 6vw, 96px);
-  position: relative; z-index: 2;
-}
-
-/* ===== CURSOR GLOW ===== */
-.cursor-glow {
-  position: fixed; width: 400px; height: 400px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(168,135,78,0.12), transparent 70%);
-  pointer-events: none; z-index: 1; transform: translate(-50%, -50%);
-  will-change: transform;
-}
-@media (max-width: 768px) { .cursor-glow { display: none; } }
-
-/* Floating orbs */
-.hobby-orb {
-  position: absolute; border-radius: 50%; pointer-events: none; z-index: 1;
-  background: radial-gradient(circle at 35% 30%,rgba(255,255,255,.45),rgba(196,165,102,.35) 40%,transparent 72%);
-  filter: blur(2px);
-  animation: floatOrb 22s infinite ease-in-out;
-  translate:
-    calc(var(--px,0) * var(--depth,30) * 1px)
-    calc(var(--py,0) * var(--depth,30) * 1px + var(--sy,0) * var(--sdepth,-.08) * 1px);
-  will-change: transform, translate;
-}
-.hobby-orb.o1{width:300px;height:300px;top:10%;right:10%;--depth:-40;--sdepth:-.14}
-.hobby-orb.o2{width:160px;height:160px;bottom:20%;right:25%;--depth:60;--sdepth:-.06;animation-delay:6s}
-.hobby-orb.o3{width:200px;height:200px;top:40%;left:5%;--depth:-20;--sdepth:-.1;animation-delay:12s}
-@keyframes floatOrb {
-  0%,100%{transform:translate(0,0) scale(1);opacity:.35}
-  50%{transform:translate(30px,-40px) scale(1.15);opacity:.65}
-}
-
-/* ===== SHARED TILT + GLARE ===== */
-.hobby-page [data-tilt]{position:relative;transform-style:preserve-3d}
-.hobby-page [data-tilt]::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.6),transparent 60%);
-  opacity:0;transition:opacity .5s var(--ease);
-}
-.hobby-page [data-tilt]:hover::after{opacity:.65}
-.hobby-tilt [data-tilt]{
-  transition-property:box-shadow,background,border-color,color,opacity !important;
-  will-change:transform;
-}
-
-/* ===== HERO ===== */
-.hobby-hero {
-  padding: clamp(160px, 18vw, 240px) 0 clamp(80px, 10vw, 140px);
-  text-align: center; position: relative;
-}
-.hobby-hero .container {
-  translate: 0 calc(var(--sy,0) * .1px);
-  opacity: calc(1 - var(--sy,0) * .0006);
-}
-
-/* Back Button */
-.back-link {
-  position: absolute; top: clamp(100px, 12vw, 140px); left: clamp(24px, 6vw, 96px);
-  z-index: 10; display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--sans); font-size: .75rem; font-weight: 600;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
-  text-decoration: none; transition: color .3s, transform .3s;
-}
-.back-link:hover { color: var(--gold); transform: translateX(-4px); }
-
-/* 3D Floating Icon Box */
-.hobby-icon-large {
-  width: 150px; height: 150px; margin: 0 auto 48px;
-  display: grid; place-items: center;
-  background: linear-gradient(160deg, rgba(255,255,255,.95), rgba(247,244,236,.7));
-  border: 1px solid rgba(255,255,255,.9);
-  border-radius: 36px;
-  box-shadow: 
-    var(--shadow-2), 
-    inset 0 0 40px rgba(196,165,102,.15);
-  color: var(--gold);
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 clamp(22px, 6vw, 80px);
   position: relative;
-  transform-style: preserve-3d;
-  animation: floatIcon 6s ease-in-out infinite;
+  z-index: 2;
 }
-.hobby-icon-large::after {
-  content: ""; position: absolute; inset: 12px; border-radius: 24px;
-  border: 1px solid rgba(168,135,78,.15); pointer-events: none;
+
+/* BACKGROUND EFFECTS */
+
+.hobby-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(197,249,70,.08), transparent 30%),
+    radial-gradient(circle at 85% 35%, rgba(40,180,130,.07), transparent 30%),
+    linear-gradient(180deg, #090D0C, #0D1411 55%, #090D0C);
 }
-.hobby-icon-large svg { 
-  width: 72px; height: 72px; fill: currentColor; 
-  filter: drop-shadow(0 6px 16px rgba(168,135,78,.4)); 
+
+.hobby-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .035;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
-@keyframes floatIcon {
-  0%,100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
-  50% { transform: translateY(-15px) rotateX(8deg) rotateY(-8deg); }
+
+/* CURSOR GLOW */
+
+.cursor-glow {
+  position: fixed;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(197,249,70,.09), transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%,-50%);
+}
+
+@media(max-width:768px) {
+  .cursor-glow { display:none; }
+}
+
+/* FLOATING ORBS */
+
+.hobby-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(197,249,70,.15), transparent 70%);
+  filter: blur(10px);
+  animation: floatOrb 12s ease-in-out infinite;
+}
+
+.hobby-orb.o1 {
+  width: 320px;
+  height: 320px;
+  top: 5%;
+  right: 5%;
+}
+
+.hobby-orb.o2 {
+  width: 220px;
+  height: 220px;
+  bottom: 15%;
+  left: 2%;
+  animation-delay: 3s;
+}
+
+.hobby-orb.o3 {
+  width: 180px;
+  height: 180px;
+  top: 45%;
+  right: 15%;
+  animation-delay: 6s;
+}
+
+@keyframes floatOrb {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+}
+
+/* BACK BUTTON */
+
+.back-link {
+  position: absolute;
+  top: clamp(90px, 10vw, 125px);
+  left: clamp(22px, 6vw, 80px);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  transition: .3s var(--ease);
+}
+
+.back-link:hover {
+  color: var(--accent);
+  transform: translateX(-5px);
+}
+
+/* HERO */
+
+.hobby-hero {
+  padding: clamp(170px, 19vw, 230px) 0 clamp(90px, 12vw, 140px);
+  text-align: center;
+  position: relative;
+}
+
+.hobby-icon-large {
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 40px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: linear-gradient(145deg, #1C2924, #101714);
+  border: 1px solid var(--line);
+  border-radius: 35px;
+  box-shadow:
+    0 20px 50px rgba(0,0,0,.4),
+    0 0 45px rgba(197,249,70,.08),
+    inset 0 1px rgba(255,255,255,.06);
+  animation: iconFloat 5s ease-in-out infinite;
+}
+
+.hobby-icon-large svg {
+  width: 65px;
+  height: 65px;
+  fill: currentColor;
+  filter: drop-shadow(0 0 12px rgba(197,249,70,.35));
+}
+
+@keyframes iconFloat {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 17px;
+  margin-bottom: 25px;
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  background: rgba(197,249,70,.06);
+  color: var(--accent);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.hero-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
 }
 
 .hobby-hero h1 {
-  font-family: var(--serif); font-weight: 300; font-size: clamp(3rem, 7vw, 6rem);
-  line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 24px; color: var(--ink);
+  font-family: var(--sans);
+  font-size: clamp(3rem, 8vw, 6.8rem);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: -.075em;
+  text-transform: uppercase;
+  margin: 0 0 30px;
+  color: var(--text);
 }
+
 .hobby-hero h1 em {
-  font-style: italic;
-  background: linear-gradient(135deg, #8f6f3a, var(--gold), var(--gold-2), var(--gold-3));
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-  filter: drop-shadow(0 2px 6px rgba(168,135,78,.2));
+  font-style: normal;
+  color: var(--accent);
+  display: block;
+  text-shadow: 0 0 35px rgba(197,249,70,.15);
 }
 
 .hobby-hero .desc {
-  font-size: 1.15rem; font-weight: 300; line-height: 1.85; color: var(--ink-3);
-  max-width: 650px; margin: 0 auto;
+  max-width: 660px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.9;
 }
 
-/* ===== STATS / FUN FACTS ===== */
+/* SECTION HEADINGS */
+
+.section-heading {
+  margin-bottom: 42px;
+}
+
+.section-heading .eyebrow {
+  color: var(--accent);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section-heading h2 {
+  color: var(--text);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -.06em;
+  font-weight: 850;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.section-heading h2 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+/* STATS */
+
 .hobby-stats {
-  padding: 0 0 clamp(80px, 10vw, 120px);
+  padding: 0 0 clamp(90px, 12vw, 130px);
 }
+
 .stats-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-  max-width: 800px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 950px;
+  margin: auto;
 }
+
 .stat-box {
-  position: relative; text-align: center; padding: 32px 20px;
-  border-radius: 20px;
-  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(247,244,236,.65));
-  border: 1px solid rgba(255,255,255,.7);
-  box-shadow: var(--shadow-1);
-  transition: transform .4s var(--ease-out), box-shadow .4s var(--ease);
-  transform-style: preserve-3d;
+  padding: 35px 20px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #19231F, #101714);
+  box-shadow: var(--shadow);
+  transition: transform .4s var(--ease), border-color .4s;
 }
-.stat-box::before {
-  content: ""; position: absolute; left: 50%; top: 20px; bottom: 20px; width: 2px;
-  transform: translateX(-50%); border-radius: 2px;
-  background: linear-gradient(180deg, var(--gold), var(--gold-2));
-  opacity: .3; box-shadow: 0 0 8px rgba(196,165,102,.5);
+
+.stat-box:hover {
+  transform: translateY(-8px);
+  border-color: var(--line);
 }
-.stat-box:hover { box-shadow: var(--shadow-2); }
+
 .stat-box .num {
-  font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.2rem);
-  color: var(--ink); display: block; line-height: 1; position: relative; z-index: 1;
-  font-variant-numeric: tabular-nums;
+  display: block;
+  color: var(--accent);
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -.06em;
+  line-height: 1;
 }
+
 .stat-box .label {
-  font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--muted); margin-top: 12px; display: block; position: relative; z-index: 1;
+  display: block;
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-transform: uppercase;
 }
 
-/* ===== QUOTE (Dark Slab) ===== */
+/* QUOTE */
+
 .hobby-quote-section {
-  padding: 0 0 clamp(80px, 10vw, 140px);
-}
-.hobby-quote-box {
-  padding: clamp(48px, 6vw, 80px) clamp(24px, 4vw, 60px);
-  border-radius: 32px;
-  background: linear-gradient(135deg, #14120E 0%, #1a1712 100%);
-  box-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 -1px 0 rgba(0,0,0,.4) inset, 0 30px 80px -20px rgba(20,18,14,.4);
-  text-align: center; position: relative; overflow: hidden;
-  transform-style: preserve-3d; will-change: transform;
-  transform: perspective(1400px) rotateX(calc(var(--p,0) * 3deg)) scale(calc(1 - var(--p,0) * var(--p,0) * .02));
-}
-.hobby-quote-box::before {
-  content: ""; position: absolute; top: 50%; left: 50%; width: 80%; height: 80%;
-  background: radial-gradient(circle, rgba(196,165,102,.15), transparent 70%);
-  transform: translate(-50%, -50%); pointer-events: none;
-}
-.hobby-quote-box blockquote {
-  position: relative; z-index: 2;
-  font-family: var(--serif); font-weight: 300; font-size: clamp(1.8rem, 4vw, 3rem);
-  line-height: 1.3; letter-spacing: -0.02em; margin: 0; color: var(--ivory);
-  text-shadow: 0 1px 0 rgba(0,0,0,.3);
+  padding: 0 0 clamp(100px, 12vw, 150px);
 }
 
-/* ===== GALLERY (3D Tilt Cards) ===== */
+.hobby-quote-box {
+  padding: clamp(45px, 7vw, 85px);
+  border-radius: 25px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(197,249,70,.1), transparent 35%),
+    linear-gradient(135deg, #17211C, #0F1512);
+  box-shadow: var(--shadow);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-mark {
+  display: block;
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 5rem;
+  line-height: .7;
+  margin-bottom: 25px;
+  opacity: .8;
+}
+
+.hobby-quote-box blockquote {
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3.5vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.hobby-quote-box em {
+  color: var(--accent);
+}
+
+/* GALLERY */
+
 .hobby-gallery {
   padding: 0 0 clamp(100px, 12vw, 160px);
 }
+
 .gallery-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
 }
+
+.gallery-card {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.07);
+  box-shadow: var(--shadow);
+  transition: transform .45s var(--ease), border-color .45s;
+}
+
+.gallery-card:hover {
+  transform: translateY(-9px);
+  border-color: var(--line);
+}
+
 .gallery-item {
-  position: relative; aspect-ratio: 4/5; border-radius: 20px; overflow: hidden;
-  background: var(--paper); border: 1px solid rgba(255,255,255,.8);
-  box-shadow: var(--shadow-1);
-  transform-style: preserve-3d;
-  transition: transform .5s var(--ease-out), box-shadow .5s var(--ease);
-}
-.gallery-item::after {
-  content: ""; position: absolute; inset: 10px; border: 1px solid rgba(168,135,78,.15);
-  border-radius: 12px; pointer-events: none; z-index: 2; transition: border-color .4s;
-}
-.gallery-item:hover {
-  border-color: rgba(168,135,78,.4);
-  box-shadow: var(--shadow-2);
-}
-.gallery-item:hover::after { border-color: rgba(168,135,78,.35); }
-.gallery-item img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  filter: grayscale(30%); transition: transform 1s var(--ease-out), filter .8s;
-  translate: calc(var(--nx,0) * 8px) calc(var(--ny,0) * 8px);
-}
-.gallery-item:hover img { transform: scale(1.05); filter: grayscale(0%); }
-
-/* ===== CONTENT (Glass Panel) ===== */
-.hobby-content-section {
-  padding: 0 0 clamp(100px, 12vw, 180px);
-}
-.hobby-content-section .glass-panel {
-  padding: clamp(40px, 6vw, 64px);
-  border-radius: 24px;
-  background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(247,244,236,.55));
-  border: 1px solid rgba(255,255,255,.7);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  box-shadow: var(--shadow-1);
+  aspect-ratio: 4/5;
+  overflow: hidden;
   position: relative;
-  transform:
-    perspective(1400px)
-    rotateX(calc(var(--p,0) * 3deg))
-    scale(calc(1 - var(--p,0) * var(--p,0) * .02));
-  transform-origin: 50% 50%; will-change: transform;
+  background: var(--card-light);
 }
-.hobby-content-section .glass-panel::before {
-  content: ""; position: absolute; left: 0; top: 40px; bottom: 40px; width: 3px;
-  border-radius: 3px; background: linear-gradient(180deg, var(--gold), var(--gold-2));
-  box-shadow: 0 0 12px rgba(196,165,102,.6);
-}
-.hobby-content-section h2 {
-  font-family: var(--serif); font-weight: 300; font-size: clamp(2.2rem, 4vw, 3.2rem);
-  line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 32px; color: var(--ink);
-  padding-left: clamp(16px, 3vw, 32px);
-}
-.hobby-content-section h2 em {
-  font-style: italic;
-  background: linear-gradient(135deg, #8f6f3a, var(--gold), var(--gold-2));
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-}
-.hobby-content-section p {
-  font-size: 1.1rem; font-weight: 300; line-height: 1.9; color: var(--ink-3);
-  margin: 0 0 24px; padding-left: clamp(16px, 3vw, 32px);
-}
-.hobby-content-section p:last-child { margin-bottom: 0; }
 
-/* ===== REVEAL ===== */
-.hobby-js .reveal { opacity: 0; transform-origin: 50% 100%; }
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55));
+  pointer-events: none;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  filter: grayscale(25%);
+  transition: transform .8s var(--ease), filter .5s;
+}
+
+.gallery-card:hover .gallery-item img {
+  transform: scale(1.07);
+  filter: grayscale(0%);
+}
+
+.gallery-caption {
+  padding: 24px;
+}
+
+.gallery-caption .number {
+  color: var(--accent);
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+
+.gallery-caption h3 {
+  color: var(--text);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  margin: 10px 0;
+}
+
+.gallery-caption p {
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* CONTENT */
+
+.hobby-content-section {
+  padding: 0 0 clamp(100px, 13vw, 170px);
+}
+
+.glass-panel {
+  padding: clamp(35px, 6vw, 70px);
+  border-radius: 25px;
+  background: linear-gradient(145deg, #19231F, #101714);
+  border: 1px solid rgba(255,255,255,.07);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent), transparent);
+  box-shadow: 0 0 20px rgba(197,249,70,.25);
+}
+
+.glass-panel h2 {
+  color: var(--text);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: -.07em;
+  text-transform: uppercase;
+  margin: 0 0 30px;
+}
+
+.glass-panel h2 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.glass-panel p {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 2;
+  margin: 0 0 23px;
+}
+
+.glass-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.glass-panel strong {
+  color: var(--accent);
+}
+
+/* REVEAL ANIMATION */
+
+.hobby-js .reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+
 .hobby-js .reveal.in {
   opacity: 1;
-  animation: revealIn 1.15s var(--ease-out) var(--d,0ms) backwards;
-}
-@keyframes revealIn {
-  from { opacity: 0; translate: 0 46px; rotate: 1 0 0 14deg; scale: .96; }
-  to { opacity: 1; translate: 0 0; rotate: 1 0 0 0deg; scale: 1; }
+  transform: translateY(0);
 }
 
-/* ===== RESPONSIVE ===== */
-@media (max-width: 900px) {
-  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+/* 3D TILT */
+
+.hobby-page [data-tilt] {
+  transform-style: preserve-3d;
+  transition: transform .2s ease;
 }
-@media (max-width: 768px) {
-  .back-link { top: 90px; }
-  .gallery-grid { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: 1fr; }
-  .hobby-content-section .glass-panel::before { display: none; }
-  .hobby-content-section h2, .hobby-content-section p { padding-left: 0; }
-  .hobby-orb { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hobby-page *, .hobby-page *::before, .hobby-page *::after {
-    animation: none !important; transition: none !important;
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .hobby-js .reveal { opacity: 1; }
-  .hobby-quote-box, .hobby-content-section .glass-panel { transform: none; }
-  .hobby-orb, .cursor-glow { display: none; }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:768px) {
+  .back-link {
+    top: 85px;
+  }
+
+  .gallery-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-card {
+    max-width: 500px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .hobby-hero {
+    padding-top: 170px;
+  }
+
+  .hobby-orb {
+    display: none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .hobby-page *,
+  .hobby-page *::before,
+  .hobby-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hobby-js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cursor-glow {
+    display: none;
+  }
 }
 </style>
 
-<!-- Cursor Glow -->
+<!-- CURSOR GLOW -->
 <div class="cursor-glow" id="hobbyCursorGlow"></div>
 
 <main class="hobby-page">
-  <!-- Back Button -->
+
+  <!-- BACK BUTTON -->
   <a href="<?php echo esc_url(home_url('/friends/jay/')); ?>" class="back-link">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2">
+      <path d="M19 12H5M12 19l-7-7 7-7"/>
+    </svg>
     Back to Jay
   </a>
 
   <!-- HERO -->
   <section class="hobby-hero">
+
     <div class="hobby-orb o1"></div>
     <div class="hobby-orb o2"></div>
     <div class="hobby-orb o3"></div>
 
     <div class="container">
-      <!-- Dynamic Icon -->
+
       <div class="hobby-icon-large reveal" data-tilt="8">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M20.57,14.86L22,13.43L20.57,12L17,15.57L8.43,7L12,3.43L10.57,2L9.14,3.43L7.71,2L5.57,4.14L4.14,2.71L2.71,4.14L4.14,5.57L2,7.71L3.43,9.14L2,10.57L3.43,12L7,8.43L15.57,17L12,20.57L13.43,22L14.86,20.57L16.29,22L18.43,19.86L19.86,21.29L21.29,19.86L19.86,18.43L22,16.29L20.57,14.86Z"/>
         </svg>
       </div>
-      
-      <!-- Dynamic Title -->
+
+      <span class="hero-label reveal">Lifestyle / Fitness</span>
+
       <h1 class="reveal">
-        Home Workout <em>& Discipline.</em>
+        Home Workout
+        <em>& Discipline.</em>
       </h1>
-      
-      <!-- Dynamic Description -->
+
       <p class="desc reveal">
-        Progress takes patience and dedication. Every workout is a step toward becoming a stronger, healthier version of myself.
+        Progress takes patience and dedication. Every workout is a step
+        toward becoming a stronger, healthier version of myself.
+        No gym required — just consistency, discipline, and determination.
       </p>
+
     </div>
   </section>
 
-  <!-- STATS / FUN FACTS -->
+  <!-- STATS -->
   <section class="hobby-stats">
     <div class="container">
+
       <div class="stats-grid">
-        <div class="stat-box reveal" data-tilt="5" style="transition-delay: 0ms;">
+
+        <div class="stat-box reveal" data-tilt="5">
           <span class="num">4x</span>
           <span class="label">Weekly Routine</span>
         </div>
-        <div class="stat-box reveal" data-tilt="5" style="transition-delay: 100ms;">
+
+        <div class="stat-box reveal" data-tilt="5">
           <span class="num">Calis</span>
           <span class="label">Main Style</span>
         </div>
-        <div class="stat-box reveal" data-tilt="5" style="transition-delay: 200ms;">
+
+        <div class="stat-box reveal" data-tilt="5">
           <span class="num">Abs</span>
           <span class="label">Main Goal</span>
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- QUOTE (Dark Slab) -->
+  <!-- QUOTE -->
   <section class="hobby-quote-section">
     <div class="container">
-      <div class="hobby-quote-box reveal" data-scroll3d>
+
+      <div class="hobby-quote-box reveal">
+        <span class="quote-mark">“</span>
+
         <blockquote>
-          <?php if ( !empty($first_para) ) : ?>
+          <?php if (!empty($first_para)) : ?>
             <?php echo $first_para; ?>
           <?php else : ?>
-            “ Progress takes patience and dedication. Every workout is a step toward becoming a <em>stronger, healthier version of myself.</em> ”
+            Progress takes patience and dedication.
+            Every workout is a step toward becoming a
+            <em>stronger, healthier version of myself.</em>
           <?php endif; ?>
         </blockquote>
+
       </div>
     </div>
   </section>
 
-  <!-- GALLERY (Interactive 3D Cards) -->
+  <!-- WORKOUT GALLERY -->
   <section class="hobby-gallery">
     <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">My Training Routine</span>
+        <h2>Home Workout <em>Exercises.</em></h2>
+      </div>
+
       <div class="gallery-grid">
-        <div class="gallery-item reveal" data-tilt="6" style="transition-delay: 0ms;">
-          <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/jay.jpg'); ?>" alt="Home Workout Setup">
+
+        <!-- IMAGE 1: PUSH-UPS -->
+        <div class="gallery-card reveal" data-tilt="5">
+
+          <div class="gallery-item">
+            <img
+              src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/chessworkou.jpg'); ?>"
+              alt="Push Up Exercise">
+          </div>
+
+          <div class="gallery-caption">
+            <span class="number">01 / UPPER BODY</span>
+            <h3>Push-Ups</h3>
+            <p>
+              Push-ups help me build upper-body strength by
+              targeting my chest, shoulders, and triceps.
+              I include them in my routine to improve strength
+              and endurance.
+            </p>
+          </div>
+
         </div>
-        <div class="gallery-item reveal" data-tilt="6" style="transition-delay: 100ms;">
-          <!-- Palitan mo ng totoong image path kung meron ka pang iba -->
-          <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/jay.jpg'); ?>" alt="Workout Session">
+
+        <!-- IMAGE 2: ABDOMINAL WORKOUT -->
+        <div class="gallery-card reveal" data-tilt="5">
+
+          <div class="gallery-item">
+            <img
+              src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/absworkout.png'); ?>"
+              alt="Abdominal Workout">
+          </div>
+
+          <div class="gallery-caption">
+            <span class="number">02 / CORE TRAINING</span>
+            <h3>Abdominal Workout</h3>
+            <p>
+              Core exercises help strengthen my abdominal muscles
+              and improve stability. I practice different movements
+              to develop my core and work toward my fitness goals.
+            </p>
+          </div>
+
         </div>
-        <div class="gallery-item reveal" data-tilt="6" style="transition-delay: 200ms;">
-          <!-- Palitan mo ng totoong image path kung meron ka pang iba -->
-          <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/jay.jpg'); ?>" alt="Fitness Progress">
+
+        <!-- IMAGE 3: BACK WORKOUT -->
+        <div class="gallery-card reveal" data-tilt="5">
+
+          <div class="gallery-item">
+            <img
+              src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/backworkout.jpg'); ?>"
+              alt="Back Workout">
+          </div>
+
+          <div class="gallery-caption">
+            <span class="number">03 / BACK TRAINING</span>
+            <h3>Back Workout</h3>
+            <p>
+              Back exercises help improve my posture and strengthen
+              my upper body. I focus on movements that develop my
+              back muscles and support my overall fitness.
+            </p>
+          </div>
+
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- CONTENT (Glass Panel) -->
+  <!-- ABOUT MY WORKOUT -->
   <section class="hobby-content-section">
     <div class="container">
-      <div class="glass-panel reveal" data-scroll3d>
-        <h2>Why I <em>love</em> it.</h2>
+
+      <div class="glass-panel reveal">
+
+        <h2>Why I <em>Love It.</em></h2>
+
         <p>
-          Working out at home taught me that discipline is built in the small, quiet moments. No audience, just progress.
-          It's not about having the perfect equipment or the biggest space. It's about showing up for yourself every day.
+          Working out at home taught me that discipline is built
+          in the small, quiet moments. No audience, just progress.
+          It's not about having the perfect equipment or the biggest
+          space. It's about showing up for yourself every day.
         </p>
+
         <p>
-          I focus on pure <strong>calisthenics</strong> — push-ups, pull-ups, squats, and core exercises to build my dream abs. No fancy equipment needed.
-          The trick is progressive overload. Adding reps, slowing down the tempo, and staying consistent 4x a week.
+          I focus on pure <strong>calisthenics</strong> — push-ups,
+          pull-ups, squats, and core exercises to build strength
+          and work toward my fitness goals. No fancy equipment needed.
+          The trick is progressive overload: adding reps, slowing down
+          the tempo, and staying consistent four times a week.
         </p>
+
         <p>
-          My goal isn't just to look good, but to feel strong and healthy. Cardiovascular health is just as important as building muscle.
-          I mix in jump rope, shadow boxing, and high-intensity interval training (HIIT) to keep my heart rate up and my body guessing.
+          My goal isn't just to look good, but to feel strong and healthy.
+          Cardiovascular health is just as important as building muscle.
+          I mix in jump rope, shadow boxing, and high-intensity interval
+          training (HIIT) to keep my body active and challenged.
         </p>
+
       </div>
     </div>
   </section>
+
 </main>
 
 <script>
 (function () {
   'use strict';
+
   var root = document.documentElement;
   root.classList.add('hobby-js');
 
-  var reduce  = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine    = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var desktop = matchMedia('(min-width: 769px)').matches;
-  var rich    = fine && desktop && !reduce;
-  if (rich) root.classList.add('hobby-tilt');
+  var reduce = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
 
-  var $  = function (s, c) { return (c || document).querySelector(s); };
-  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var lerp  = function (a, b, t) { return a + (b - a) * t; };
-  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var fine = window.matchMedia(
+    '(hover: hover) and (pointer: fine)'
+  ).matches;
 
-  /* 1. Reveal — 3D rise */
-  var io = new IntersectionObserver(function (entries) {
-    var shown = entries.filter(function (e) { return e.isIntersecting; });
-    shown.forEach(function (entry, i) {
-      entry.target.style.setProperty('--d', (reduce ? 0 : i * 90) + 'ms');
-      entry.target.classList.add('in');
-      io.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-  $$('.reveal').forEach(function (el) { io.observe(el); });
+  var desktop = window.matchMedia(
+    '(min-width: 769px)'
+  ).matches;
 
-  /* 2. Scroll: hero parallax, scroll-linked 3D */
-  var hero  = $('.hobby-hero');
-  var s3d   = $$('[data-scroll3d]');
-  var ticking = false;
+  var rich = fine && desktop && !reduce;
 
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      var y = window.scrollY || root.scrollTop;
+  var $ = function (selector, context) {
+    return (context || document).querySelector(selector);
+  };
 
-      if (!reduce) {
-        if (hero && y < innerHeight * 1.3) hero.style.setProperty('--sy', y.toFixed(1));
-        var vh = innerHeight;
-        s3d.forEach(function (el) {
-          var r = el.getBoundingClientRect();
-          if (r.bottom < -200 || r.top > vh + 200) return;
-          var p = clamp((r.top + r.height / 2 - vh / 2) / vh, -1, 1);
-          el.style.setProperty('--p', p.toFixed(3));
-        });
-      }
-      ticking = false;
-    });
-  }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
+  var $$ = function (selector, context) {
+    return Array.prototype.slice.call(
+      (context || document).querySelectorAll(selector)
+    );
+  };
 
-  /* 3. Cursor glow + hero parallax */
-  if (rich) {
-    var glow = $('#hobbyCursorGlow');
-    var gx = innerWidth / 2, gy = innerHeight / 2, mx = gx, my = gy;
-    var tx = 0, ty = 0, cx = 0, cy = 0;
+  var lerp = function (a, b, t) {
+    return a + (b - a) * t;
+  };
 
-    document.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; });
-    if (hero) {
-      hero.addEventListener('pointermove', function (e) {
-        var r = hero.getBoundingClientRect();
-        tx = (e.clientX - r.left) / r.width - 0.5;
-        ty = (e.clientY - r.top) / r.height - 0.5;
-      });
-      hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; });
-    }
+  /* REVEAL ANIMATION */
 
-    (function loop() {
-      if (glow) {
-        gx = lerp(gx, mx, 0.08); gy = lerp(gy, my, 0.08);
-        glow.style.transform = 'translate3d(' + (gx - 200).toFixed(1) + 'px,' + (gy - 200).toFixed(1) + 'px,0)';
-      }
-      if (hero) {
-        cx = lerp(cx, tx, 0.06); cy = lerp(cy, ty, 0.06);
-        if (Math.abs(cx - tx) > 0.0005 || Math.abs(cy - ty) > 0.0005) {
-          hero.style.setProperty('--px', cx.toFixed(4));
-          hero.style.setProperty('--py', cy.toFixed(4));
+  if ('IntersectionObserver' in window) {
+
+    var observer = new IntersectionObserver(function (entries) {
+
+      entries.forEach(function (entry) {
+
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
         }
-      }
-      requestAnimationFrame(loop);
-    })();
-  }
 
-  /* 4. 3D tilt + glare */
-  if (rich) {
-    $$('[data-tilt]').forEach(function (el) {
-      var max = parseFloat(el.getAttribute('data-tilt')) || 5;
-      var lift = 4;
-      var rx = 0, ry = 0, l = 0, trx = 0, tryy = 0, tl = 0, raf = 0;
-
-      function frame() {
-        rx = lerp(rx, trx, 0.14); ry = lerp(ry, tryy, 0.14); l = lerp(l, tl, 0.14);
-        el.style.transform =
-          'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) +
-          'deg) translateY(' + (-l).toFixed(2) + 'px)';
-        var moving = Math.abs(rx - trx) + Math.abs(ry - tryy) + Math.abs(l - tl) > 0.01;
-        if (moving) { raf = requestAnimationFrame(frame); }
-        else { raf = 0; if (tl === 0) el.style.transform = ''; }
-      }
-      function kick() { if (!raf) raf = requestAnimationFrame(frame); }
-
-      el.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width;
-        var py = (e.clientY - r.top) / r.height;
-        tryy = (px - 0.5) * max * 2;
-        trx  = -(py - 0.5) * max * 2;
-        tl = lift;
-        el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-        el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-        el.style.setProperty('--nx', (px - 0.5).toFixed(3));
-        el.style.setProperty('--ny', (py - 0.5).toFixed(3));
-        kick();
       });
-      el.addEventListener('pointerleave', function () {
-        trx = 0; tryy = 0; tl = 0;
-        el.style.setProperty('--nx', 0);
-        el.style.setProperty('--ny', 0);
-        kick();
-      });
+
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    $$('.reveal').forEach(function (element) {
+      observer.observe(element);
+    });
+
+  } else {
+    $$('.reveal').forEach(function (element) {
+      element.classList.add('in');
     });
   }
+
+  /* CURSOR GLOW */
+
+  if (rich) {
+
+    var glow = $('#hobbyCursorGlow');
+
+    var mouseX = window.innerWidth / 2;
+    var mouseY = window.innerHeight / 2;
+
+    var currentX = mouseX;
+    var currentY = mouseY;
+
+    document.addEventListener('pointermove', function (event) {
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+    });
+
+    (function glowLoop() {
+
+      if (glow) {
+
+        currentX = lerp(currentX, mouseX, 0.08);
+        currentY = lerp(currentY, mouseY, 0.08);
+
+        glow.style.transform =
+          'translate3d(' +
+          (currentX - 190) + 'px,' +
+          (currentY - 190) + 'px,0)';
+
+      }
+
+      requestAnimationFrame(glowLoop);
+
+    })();
+
+  }
+
+  /* 3D TILT EFFECT */
+
+  if (rich) {
+
+    $$('[data-tilt]').forEach(function (element) {
+
+      var maxTilt = parseFloat(
+        element.getAttribute('data-tilt')
+      ) || 5;
+
+      element.addEventListener('pointermove', function (event) {
+
+        var rect = element.getBoundingClientRect();
+
+        var x = (event.clientX - rect.left) / rect.width;
+        var y = (event.clientY - rect.top) / rect.height;
+
+        var rotateY = (x - 0.5) * maxTilt * 2;
+        var rotateX = -(y - 0.5) * maxTilt * 2;
+
+        element.style.transform =
+          'perspective(1000px) rotateX(' +
+          rotateX + 'deg) rotateY(' +
+          rotateY + 'deg) translateY(-5px)';
+
+      });
+
+      element.addEventListener('pointerleave', function () {
+        element.style.transform = '';
+      });
+
+    });
+
+  }
+
 })();
 </script>
 

@@ -6,7 +6,7 @@
  */
 get_header(); 
 
-$member_name = get_the_title();
+$member_name = 'Kim';
 $first_name = explode(' ', $member_name)[0];
 ?>
 
@@ -471,6 +471,50 @@ $first_name = explode(' ', $member_name)[0];
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ===== HOBBIES (Stats Grid 3D) ===== */
+.pf-stats {
+  padding: 0 0 var(--section-y);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.stat-box {
+  position: relative; padding: 40px 24px; text-align: center; border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(247,244,236,.65));
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: var(--shadow-1); overflow: hidden;
+  text-decoration: none; color: inherit;
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease), border-color 0.4s;
+}
+.stat-box::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(196,165,102,.10), transparent 55%);
+  opacity: 0; transition: opacity 0.4s var(--ease); pointer-events: none;
+}
+.stat-box:hover {
+  border-color: rgba(168,135,78,.4);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-2);
+}
+.stat-box:hover::before { opacity: 1; }
+.stat-box > * { position: relative; z-index: 1; }
+
+.stat-box .stat-icon {
+  width: 40px; height: 40px; color: var(--gold); margin: 0 auto 16px; display: block;
+  transition: transform 0.5s var(--ease);
+}
+.stat-box:hover .stat-icon { transform: scale(1.15) rotate(-5deg); }
+
+.stat-box .label {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; 
+  text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: block;
+}
+.stat-box .value {
+  font-family: var(--serif); font-size: 1.4rem; font-weight: 400; color: var(--ink);
+  transition: color 0.3s;
+}
+.stat-box:hover .value { color: var(--gold); }
 </style>
 
 <!-- Reading Progress Bar -->
@@ -570,58 +614,85 @@ $first_name = explode(' ', $member_name)[0];
     </div>
   </section>
 
-  <!-- HOBBIES SECTION (Frank's Style) -->
-  <section class="pf-stats">
-    <div class="container">
-      <div class="section-head" style="margin-bottom: 48px; justify-content: center; text-align: center; border: none;">
-        <h2>Beyond the <em>screen.</em></h2>
-      </div>
-      
-      <div class="hobbies-grid">
-        
-        <!-- WATCHING DRAMA -->
-        <div class="hobby-item reveal">
-          <div class="hobby-icon">
-            <svg viewBox="0 0 24 24"><path d="M21,3H3C1.89,3 1,3.89 1,5V17A2,2 0 0,0 3,19H8V21H16V19H21A2,2 0 0,0 23,17V5C23,3.89 22.1,3 21,3M21,17H3V5H21M16,11L9,15V7"/></svg>
-          </div>
-          <span>Watching Drama</span>
-        </div>
+  
+<!-- HOBBIES SECTION -->
+<section class="pf-stats">
+  <div class="container">
 
-        <!-- SINGING -->
-        <div class="hobby-item reveal">
-          <div class="hobby-icon">
-            <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12C20,12.5 19.92,12.96 19.76,13.39C19.21,12.11 17.89,11.25 16.5,11.25C15.93,11.25 15.41,11.42 15,11.71C14.59,11.42 14.07,11.25 13.5,11.25C12.11,11.25 10.79,12.11 10.24,13.39C10.08,12.96 10,12.5 10,12A2,2 0 0,1 12,10C13.11,10 14,10.89 14,12C14,13.11 13.11,14 12,14A2,2 0 0,1 10,12C10,13.66 11.34,15 13,15C14.12,15 15.16,14.32 15.75,13.38C16.34,14.32 17.38,15 18.5,15C19.66,15 20.73,14.28 21.31,13.3C19.75,18.18 15.16,22 9,22A8,8 0 0,1 4,12A8,8 0 0,1 12,4Z"/></svg>
-          </div>
-          <span>Singing</span>
-        </div>
-
-        <!-- DANCING -->
-        <div class="hobby-item reveal">
-          <div class="hobby-icon">
-            <svg viewBox="0 0 24 24"><path d="M12,2A3,3 0 0,1 15,5A3,3 0 0,1 12,8A3,3 0 0,1 9,5A3,3 0 0,1 12,2M9,9H15A2,2 0 0,1 17,11V14L15,14V22H13V18H11V22H9V14L7,14V11A2,2 0 0,1 9,9M5,14A2,2 0 0,1 7,16V17H5V14M19,14A2,2 0 0,0 17,16V17H19V14Z"/></svg>
-          </div>
-          <span>Dancing</span>
-        </div>
-
-        <!-- ONLINE GAMES -->
-        <div class="hobby-item reveal">
-          <div class="hobby-icon">
-            <svg viewBox="0 0 24 24"><path d="M7.97,16L5,19C4.67,19.3 4.23,19.5 3.75,19.5A1.75,1.75 0 0,1 2,17.75V17.5L3,10.12C3.21,7.81 5.14,6 7.5,6H16.5C18.86,6 20.79,7.81 21,10.12L22,17.5V17.75A1.75,1.75 0 0,1 20.25,19.5C19.77,19.5 19.33,19.3 19,19L16.03,16H7.97M7,9V11H5V12H7V14H8V12H10V11H8V9H7M16.5,9A1,1 0 0,0 15.5,10A1,1 0 0,0 16.5,11A1,1 0 0,0 17.5,10A1,1 0 0,0 16.5,9M14.5,12A1,1 0 0,0 13.5,13A1,1 0 0,0 14.5,14A1,1 0 0,0 15.5,13A1,1 0 0,0 14.5,12Z"/></svg>
-          </div>
-          <span>Online Games</span>
-        </div>
-
-        <!-- READING BOOKS -->
-        <div class="hobby-item reveal">
-          <div class="hobby-icon">
-            <svg viewBox="0 0 24 24"><path d="M21,5C19.89,4.65 18.67,4.5 17.5,4.5C15.55,4.5 13.45,4.9 12,6C10.55,4.9 8.45,4.5 6.5,4.5C4.55,4.5 2.45,4.9 1,6V20.65C1,20.9 1.25,21.15 1.5,21.15C1.6,21.15 1.65,21.1 1.75,21.1C3.1,20.45 5.05,20 6.5,20C8.45,20 10.55,20.4 12,21.5C13.45,20.4 15.55,20 17.5,20C19.15,20 20.8,20.3 22.25,21.05C22.35,21.1 22.4,21.1 22.5,21.1C22.75,21.1 23,20.85 23,20.6V6C22.4,5.55 21.75,5.25 21,5M21,18.5C19.9,18.15 18.7,18 17.5,18C15.8,18 14.1,18.35 12.5,19V8C14.1,7.35 15.8,7 17.5,7C18.7,7 19.9,7.15 21,7.5V18.5Z"/></svg>
-          </div>
-          <span>Reading Books</span>
-        </div>
-
-      </div>
+    <div class="section-head">
+      <h2>Beyond the <em>screen.</em></h2>
     </div>
-  </section>
+
+    <div class="hobbies-grid">
+
+      <!-- WATCHING DRAMA -->
+      <a href="<?php echo esc_url(home_url('/watchingdramakim/')); ?>"
+         class="hobby-item reveal">
+
+        <div class="hobby-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 3H3C1.9 3 1 3.9 1 5V17C1 18.1 1.9 19 3 19H10V21H8V23H16V21H14V19H21C22.1 19 23 18.1 23 17V5C23 3.9 22.1 3 21 3ZM21 17H3V5H21V17ZM10 15L17 11L10 7V15Z"/>
+          </svg>
+        </div>
+
+        <span>Watching Drama</span>
+      </a>
+
+      <!-- SINGING -->
+      <a href="<?php echo esc_url(home_url('/singingkim/')); ?>"
+         class="hobby-item reveal">
+
+        <div class="hobby-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3C10.9 3 10 3.9 10 5V14.1C9.4 13.7 8.7 13.5 8 13.5C5.8 13.5 4 15.3 4 17.5S5.8 21.5 8 21.5S12 19.7 12 17.5V8H18V5H12V3ZM8 19C7.2 19 6.5 18.3 6.5 17.5S7.2 16 8 16S9.5 16.7 9.5 17.5S8.8 19 8 19ZM18 8V14.1C17.4 13.7 16.7 13.5 16 13.5C13.8 13.5 12 15.3 12 17.5S13.8 21.5 16 21.5S20 19.7 20 17.5V8H18ZM16 19C15.2 19 14.5 18.3 14.5 17.5S15.2 16 16 16S17.5 16.7 17.5 17.5S16.8 19 16 19Z"/>
+          </svg>
+        </div>
+
+        <span>Singing</span>
+      </a>
+
+      <!-- DANCING -->
+      <a href="<?php echo esc_url(home_url('/dancingkim/')); ?>"
+         class="hobby-item reveal">
+
+        <div class="hobby-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M13 2C11.9 2 11 2.9 11 4S11.9 6 13 6S15 5.1 15 4S14.1 2 13 2ZM17.5 8C16.7 8 16 8.7 16 9.5V11H14V8.5C14 7.7 13.3 7 12.5 7H9C8.2 7 7.5 7.7 7.5 8.5V13H9.5V10H10.5V16H8V22H10V18H14V22H16V16H12.5V13H17.5C18.3 13 19 12.3 19 11.5V9.5C19 8.7 18.3 8 17.5 8Z"/>
+          </svg>
+        </div>
+
+        <span>Dancing</span>
+      </a>
+
+      <!-- ONLINE GAMES -->
+      <a href="<?php echo esc_url(home_url('/onlinegameskim/')); ?>"
+         class="hobby-item reveal">
+
+        <div class="hobby-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M7 6H17C19.2 6 21 7.8 21 10V16C21 18.2 19.2 20 17 20H7C4.8 20 3 18.2 3 16V10C3 7.8 4.8 6 7 6ZM8 9V11H6V13H8V15H10V13H12V11H10V9H8ZM16.5 10C15.7 10 15 10.7 15 11.5S15.7 13 16.5 13S18 12.3 18 11.5S17.3 10 16.5 10ZM18.5 14C17.7 14 17 14.7 17 15.5S17.7 17 18.5 17S20 16.3 20 15.5S19.3 14 18.5 14Z"/>
+          </svg>
+        </div>
+
+        <span>Online Games</span>
+      </a>
+
+      <!-- READING BOOKS -->
+      <a href="<?php echo esc_url(home_url('/readingbookskim/')); ?>"
+         class="hobby-item reveal">
+
+        <div class="hobby-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 6.5C10.5 5.5 8.5 5 6 5C4.5 5 3 5.2 2 5.5V19C3.5 18.5 5 18.3 6.5 18.3C8.8 18.3 10.8 18.8 12 20C13.2 18.8 15.2 18.3 17.5 18.3C19 18.3 20.5 18.5 22 19V5.5C21 5.2 19.5 5 18 5C15.5 5 13.5 5.5 12 6.5ZM11 17.5C9.6 16.7 8 16.3 6.5 16.3C5.6 16.3 4.8 16.4 4 16.5V7.1C4.7 7 5.4 7 6 7C8.2 7 9.9 7.4 11 8.1V17.5ZM20 16.5C19.2 16.4 18.4 16.3 17.5 16.3C16 16.3 14.4 16.7 13 17.5V8.1C14.1 7.4 15.8 7 18 7C18.6 7 19.3 7 20 7.1V16.5Z"/>
+          </svg>
+        </div>
+
+        <span>Reading Books</span>
+      </a>
+
+    </div>
+  </div>
+</section>
 
   <!-- CONTACT CTA -->
   <section class="pf-cta" id="contact">
@@ -631,7 +702,7 @@ $first_name = explode(' ', $member_name)[0];
       
       <div class="socials">
         <!-- Facebook -->
-        <a href="#" target="_blank" rel="noopener">
+        <a href="https://www.facebook.com/msmrtnzz" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           Facebook
         </a>
@@ -641,12 +712,12 @@ $first_name = explode(' ', $member_name)[0];
           Gmail
         </a>
         <!-- Instagram -->
-        <a href="#" target="_blank" rel="noopener">
+        <a href="https://www.instagram.com/_fineasbaddie.m" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
           Instagram
         </a>
         <!-- Telegram -->
-        <a href="#" target="_blank" rel="noopener">
+        <a href="https://t.me/fineasbaddie" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
           Telegram
         </a>

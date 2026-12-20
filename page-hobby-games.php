@@ -1,3 +1,4 @@
+
 <?php
 /**
  * Template Name: Hobby - Online Games - jay
@@ -222,8 +223,23 @@ if ( !empty($content) ) {
 .hobby-gallery {
   padding: 0 0 clamp(100px, 12vw, 160px);
 }
+.gallery-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+.gallery-title h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  color: var(--ink);
+  margin: 0;
+}
+.gallery-title h2 em {
+  color: var(--gold);
+}
 .gallery-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+  max-width: 850px; margin: 0 auto;
 }
 .gallery-item {
   position: relative; aspect-ratio: 4/5; border-radius: 20px; overflow: hidden;
@@ -247,6 +263,25 @@ if ( !empty($content) ) {
   translate: calc(var(--nx,0) * 8px) calc(var(--ny,0) * 8px);
 }
 .gallery-item:hover img { transform: scale(1.05); filter: grayscale(0%); }
+
+/* Game titles and descriptions */
+.game-caption {
+  padding: 22px 15px 30px;
+  text-align: center;
+}
+.game-caption h3 {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.game-caption p {
+  font-size: .9rem;
+  line-height: 1.8;
+  color: var(--ink-3);
+  margin: 0;
+}
 
 /* ===== CONTENT (Glass Panel) ===== */
 .hobby-content-section {
@@ -396,18 +431,52 @@ if ( !empty($content) ) {
   <!-- GALLERY (Interactive 3D Cards) -->
   <section class="hobby-gallery">
     <div class="container">
+
+      <!-- GAMES I PLAY TITLE -->
+      <div class="gallery-title reveal">
+        <h2>Games <em>I Play.</em></h2>
+      </div>
+
       <div class="gallery-grid">
-        <div class="gallery-item reveal" data-tilt="6" style="transition-delay: 0ms;">
-          <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/jaygames.jpg'); ?>" alt="Online Games Setup">
+
+        <!-- FIRST GAME: MOBILE LEGENDS -->
+        <div>
+          <div class="gallery-item reveal" data-tilt="6" style="transition-delay: 0ms;">
+            <img
+              src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/ml.jpg'); ?>"
+              alt="Mobile Legends">
+          </div>
+
+          <!-- EDITABLE GAME TITLE AND DESCRIPTION -->
+          <div class="game-caption">
+            <h3>Mobile Legends (ML)</h3>
+            <p>
+              Mobile Legends is one of my favorite online games.
+              I enjoy playing with friends, working as a team,
+              and competing in different matches.
+            </p>
+          </div>
         </div>
-        <div class="gallery-item reveal" data-tilt="6" style="transition-delay: 100ms;">
-          <!-- Palitan mo ng totoong image path kung meron ka pang iba -->
-          <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/jaygames.jpg'); ?>" alt="Gaming Session">
+
+        <!-- SECOND GAME: CALL OF DUTY MOBILE -->
+        <div>
+          <div class="gallery-item reveal" data-tilt="6" style="transition-delay: 100ms;">
+            <img
+              src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/codm.jpg'); ?>"
+              alt="Call of Duty Mobile">
+          </div>
+
+          <!-- EDITABLE GAME TITLE AND DESCRIPTION -->
+          <div class="game-caption">
+            <h3>Call of Duty Mobile (CODM)</h3>
+            <p>
+              Call of Duty Mobile is another game I enjoy playing.
+              It challenges my focus, shooting skills,
+              and teamwork.
+            </p>
+          </div>
         </div>
-        <div class="gallery-item reveal" data-tilt="6" style="transition-delay: 200ms;">
-          <!-- Palitan mo ng totoong image path kung meron ka pang iba -->
-          <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/jaygames.jpg'); ?>" alt="Online Friends">
-        </div>
+
       </div>
     </div>
   </section>
